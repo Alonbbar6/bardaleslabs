@@ -40,15 +40,11 @@ export const bareNav = (label, href) => html`<header class="nav" data-nav>
 </header>`;
 
 export const bareFooter = (note = "") => html`<footer class="foot wrap">
-  <div>
-    <a class="brand" href="/">Bardales<span>Labs</span></a>
-    <p class="muted">Run by ${esc(company.founder.name)}, ${esc(company.founder.location)}. <a href="mailto:${company.founder.email}">${company.founder.email}</a></p>
-  </div>
-  <p class="muted small">© <span data-year></span> BardalesLabs. ${esc(note)}</p>
+  <p class="muted small">© <span data-year></span> BardalesLabs · ${esc(company.founder.location)} · <a href="mailto:${company.founder.email}">${company.founder.email}</a>${note ? " · " + esc(note) : ""}</p>
 </footer>`;
 
 /** Full document. `bare: { label, href, note }` swaps the site nav and footer for landing-page chrome. */
-export function page({ title, description, body, active = "", pageId, image = "/office-poster.jpg", bare = null }) {
+export function page({ title, description, body, active = "", pageId, image = "/office-poster.jpg", bare = null, head = "" }) {
   return html`<!doctype html>
 <html lang="en">
 <head>
@@ -61,10 +57,11 @@ export function page({ title, description, body, active = "", pageId, image = "/
 <meta property="og:image" content="${company.domain}${image}" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="${ICON}" />
+${head}
 </head>
 <body data-page="${pageId}">
 <a class="skip" href="#main">Skip to content</a>
-${bare ? bareNav(bare.label, bare.href) : nav(active)}
+${bare ? (bare.label ? bareNav(bare.label, bare.href) : "") : nav(active)}
 <main id="main">
 ${body}
 </main>

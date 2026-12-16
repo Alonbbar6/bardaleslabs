@@ -12,10 +12,10 @@ export function initPage() {
   if (import.meta.env.VITE_AGENTS_URL) document.querySelectorAll("[data-agents-link]").forEach(a => a.href = import.meta.env.VITE_AGENTS_URL);
 
   const nav = document.querySelector("[data-nav]");
-  addEventListener("scroll", () => nav.classList.toggle("is-scrolled", scrollY > 8), { passive: true });
+  if (nav) addEventListener("scroll", () => nav.classList.toggle("is-scrolled", scrollY > 8), { passive: true });
   const toggle = document.querySelector("[data-nav-toggle]");
-  toggle?.addEventListener("click", () => { const open = nav.classList.toggle("is-open"); toggle.setAttribute("aria-expanded", open); });
-  document.querySelectorAll("[data-nav-links] a").forEach(a => a.addEventListener("click", () => nav.classList.remove("is-open")));
+  toggle?.addEventListener("click", () => { const open = nav?.classList.toggle("is-open"); toggle.setAttribute("aria-expanded", open); });
+  document.querySelectorAll("[data-nav-links] a").forEach(a => a.addEventListener("click", () => nav?.classList.remove("is-open")));
 
   let lenis = null;
   if (!reduceMotion()) {

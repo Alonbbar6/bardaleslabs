@@ -356,30 +356,28 @@ export function contactPage() {
   return page({ title: "Contact — BardalesLabs", description: "Book a call with BardalesLabs.", body, active: "/contact/", pageId: "contact", depth: 1 });
 }
 
-// ---------------- free landing page offer (email-list signup: headline, one email field, one button)
+// ---------------- free landing page offer: classic opt-in layout (centered headline, visual left, email card right)
 export function freePage() {
+  const bars = html`<b class="l l--xl"></b><b class="l l--lg"></b><b class="l l--sm"></b>`;
   const body = html`
 <section class="offer wrap">
   <header class="offer__head">
-    <p class="eyebrow">Free for our first 10 clients</p>
     <h1><span class="h-sm">Stop wasting your time.</span> <span class="h-xl">Get your landing page, no&nbsp;money&nbsp;down.</span> <span class="h-md">First draft within <b>24 hours</b>, with <b>2&nbsp;free&nbsp;revisions</b>.</span></h1>
   </header>
   <div class="offer__grid">
-    <figure class="mock">
-      <div class="mock__bar" aria-hidden="true"><i></i><i></i><i></i><span>yourbusiness.com</span></div>
-      <div class="mock__body" role="img" aria-label="Wireframe of the landing page we build: a headline with one button, the offer, proof, and a final button.">
-        <div class="mock__sec mock__hero"><div><b class="l l--xl"></b><b class="l l--lg"></b><b class="l l--sm"></b><em class="mock__btn"></em></div><div class="mock__img"></div><span class="tag">Headline</span></div>
-        <div class="mock__sec mock__cards"><i></i><i></i><i></i><span class="tag">Offer</span></div>
-        <div class="mock__sec mock__proof"><i></i><i></i><i></i><i></i><span class="tag">Proof</span></div>
-        <div class="mock__sec mock__cta"><b class="l l--lg"></b><em class="mock__btn"></em><span class="tag">One button</span></div>
+    <div class="offer__visual">
+      <p class="hand offer__scribble">Free for our first 10 clients <svg viewBox="0 0 60 34" width="52" height="30" aria-hidden="true"><path d="M3 6c18-6 38 0 48 18M51 24l-11-3M51 24l3-11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+      <div class="sheets" role="img" aria-label="Three sheets of paper: your landing page first draft, revision 1 and revision 2.">
+        <div class="sheet sheet--3"><p class="hand">Revision 2</p>${bars}<div class="sheet__row"><i></i><i></i></div><p class="hand sheet__ok">Live ✓</p></div>
+        <div class="sheet sheet--2"><p class="hand">Revision 1</p>${bars}<div class="sheet__row"><i></i><i></i><i></i></div><b class="l l--lg"></b></div>
+        <div class="sheet sheet--1"><p class="hand sheet__title">Your landing page</p><p class="hand sheet__sub">first draft · 24 hours</p>${bars}<em class="sheet__btn"></em><div class="sheet__img"></div></div>
       </div>
-      <figcaption>How we lay out your page</figcaption>
-    </figure>
-    ${leadForm({ interest: "Free landing page", button: "Get started", note: "No card needed. By signing up you agree to get emails from BardalesLabs. Unsubscribe any time.", ok: "You're in. Check your inbox: we'll email you to get your page started." })}
+    </div>
+    ${leadForm({ interest: "Free landing page", banner: "Enter your email address and we'll send you your first draft within 24 hours", button: "Get started", after: "Then ask for up to 2 free revisions before your page goes live.", ps: "P.S. Leave your credit card at home.", note: "By clicking Get started you agree to get emails from BardalesLabs. Unsubscribe any time.", ok: "You're in. Check your inbox: we'll email you to get your page started." })}
   </div>
-</section>
-`;
-  return page({ title: "Free landing page, no money down — BardalesLabs", description: "Get a landing page for your business with no money down. First draft within 24 hours and 2 free revisions. Free for our first 10 clients.", body, pageId: "free", bare: { label: "Get started", href: "#claim", note: "You'll get emails from us after signing up. Unsubscribe any time." } });
+</section>`;
+  return page({ title: "Free landing page, no money down — BardalesLabs", description: "Get a landing page for your business with no money down. First draft within 24 hours and 2 free revisions. Free for our first 10 clients.", body, pageId: "free", bare: { note: "" },
+    head: '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" />' });
 }
 
 // ---------------- admin (standalone SPA; no public chrome, no indexing)
