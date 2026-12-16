@@ -378,11 +378,7 @@ export function freePage() {
     ${leadForm({ interest: "Free landing page", button: "Get started", note: "No card needed. By signing up you agree to get emails from BardalesLabs. Unsubscribe any time.", ok: "You're in. Check your inbox: we'll email you to get your page started." })}
   </div>
 </section>
-
-<section class="block wrap">
-  <p class="eyebrow">Who we've worked with</p>
-  <ul class="logos">${company.partners.map(p => html`<li>${esc(p)}</li>`)}</ul>
-</section>`;
+`;
   return page({ title: "Free landing page, no money down — BardalesLabs", description: "Get a landing page for your business with no money down. First draft within 24 hours and 2 free revisions. Free for our first 10 clients.", body, pageId: "free", bare: { label: "Get started", href: "#claim", note: "You'll get emails from us after signing up. Unsubscribe any time." } });
 }
 
