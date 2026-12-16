@@ -1,5 +1,5 @@
 import { html, esc, page } from "./layout.mjs";
-import { cta, sectionHead, workCard, serviceTile, appCard, productCard, contactForm, contactBand, ctaBand } from "./components.mjs";
+import { cta, sectionHead, workCard, serviceTile, appCard, productCard, contactForm, leadForm, contactBand, ctaBand } from "./components.mjs";
 import { company } from "../data/company.js";
 import { services, serviceById } from "../data/services.js";
 import { work, workById, KINDS } from "../data/work.js";
@@ -356,6 +356,75 @@ export function contactPage() {
   return page({ title: "Contact — BardalesLabs", description: "Book a call with BardalesLabs.", body, active: "/contact/", pageId: "contact", depth: 1 });
 }
 
+// ---------------- free landing page offer (email-list signup; no menu, no prices)
+export function freePage() {
+  const promises = [
+    ["No money down", "You pay nothing for the page. We don't ask for a card."],
+    ["First draft in 24 hours", "Counted from the moment we have your details."],
+    ["2 free revisions", "Tell us what to change. We change it, twice, at no cost."],
+  ];
+  const steps = [
+    ["Fill in the form", "Your name, your business and where to email you. It takes about a minute."],
+    ["Get your first draft within 24 hours", "We write the copy, design the page and send you a link to look at."],
+    ["Ask for changes, then go live", "Two rounds of revisions are included. When you're happy, we launch it."],
+  ];
+  const gets = [
+    ["Built for your business", "Written and designed around what you sell and who you sell it to. Not a template with your logo on it."],
+    ["Made to bring in leads", "One clear offer, one clear button and a form that sends enquiries straight to you."],
+    ["Works on every phone", "Fast to load and easy to read on mobile, where most of your visitors will be."],
+  ];
+  const more = [
+    ["Websites", "Full sites built around getting you enquiries."],
+    ["Automated phone calls", "Calls answered and followed up, so you stop losing the ones you miss."],
+    ["Lead generation", "Social media marketing and targeted ads that send new leads to your business."],
+  ];
+  const faq = [
+    ["Is it really free?", "Yes. The landing page is free for our first 10 clients. We don't take payment details."],
+    ["What's the catch?", "There isn't one. We'd like to earn your business later, so we'll email you now and then about what else we can do for you. You can unsubscribe at any time."],
+    ["How fast is the first draft?", "Within 24 hours of getting your details."],
+    ["What if I don't like it?", "You get 2 free revisions. Tell us what to change and we'll change it."],
+    ["What do you need from me?", "Your business name and what you offer. A logo and photos help if you have them."],
+  ];
+  const body = html`
+<section class="offer wrap">
+  <div class="offer__copy">
+    <p class="eyebrow">Free for our first 10 clients</p>
+    <h1>Stop wasting your time. <span>Get your landing page, no money down.</span> First draft within 24 hours, with 2 free revisions.</h1>
+    <p class="lede">Tell us about your business. We write, design and build your landing page, and you pay nothing for it.</p>
+    <ul class="offer__ticks">${promises.map(([t]) => html`<li>${esc(t)}</li>`)}</ul>
+  </div>
+  ${leadForm({ interest: "Free landing page", title: "Claim your free landing page", button: "Claim my free landing page", note: "Limited to the first 10 businesses. No card needed. By signing up you agree to get emails from BardalesLabs. Unsubscribe any time.", ok: "You're in. We'll email you within 24 hours with your first draft." })}
+</section>
+
+<section class="block wrap">
+  <div class="features">${promises.map(([t, d]) => html`<div data-reveal><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`)}</div>
+</section>
+
+<section class="block wrap">
+  ${sectionHead("How it works", "Three steps. One of them is yours.")}
+  <ol class="steps steps--static">${steps.map(([t, d]) => html`<li data-reveal><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`)}</ol>
+  <div class="actions" data-reveal>${cta("Claim my free page", "#claim")}</div>
+</section>
+
+<section class="block wrap"><div class="fit__grid">
+  <div>${sectionHead("What you get", "A page that turns visitors into enquiries.", "Yours to keep and use, whether or not you ever buy anything from us.")}</div>
+  <div class="fit__list">${gets.map(([t, d]) => html`<div data-reveal><b>${esc(t)}</b><p>${esc(d)}</p></div>`)}</div>
+</div></section>
+
+<section class="block wrap">
+  ${sectionHead("When you want more leads", "The page is the start.", "This is what we do for businesses that want more. It's there if you want it later, and the free page doesn't depend on it.")}
+  <div class="tiles">${more.map(([t, d]) => html`<div class="tile" data-reveal><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`)}</div>
+</section>
+
+<section class="block wrap">
+  ${sectionHead("Questions", "Before you sign up.")}
+  <div class="faq">${faq.map(([q, a]) => html`<details data-reveal><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`)}</div>
+</section>
+
+${ctaBand("Ten free pages. Then the offer closes.", "Claim my free page", "#claim")}`;
+  return page({ title: "Free landing page, no money down — BardalesLabs", description: "Get a landing page for your business with no money down. First draft within 24 hours and 2 free revisions. Free for our first 10 clients.", body, pageId: "free", bare: { label: "Claim my free page", href: "#claim", note: "You'll get emails from us after signing up. Unsubscribe any time." } });
+}
+
 // ---------------- admin (standalone SPA; no public chrome, no indexing)
 export function adminPage() {
   return html`<!doctype html>
@@ -366,7 +435,7 @@ export function adminPage() {
 }
 
 export function allPages() {
-  const out = { "admin/index.html": adminPage(), "index.html": home(), "services/index.html": servicesPage(), "work/index.html": workIndex(), "apps/index.html": appsPage(), "store/index.html": storeIndex(), "lab/index.html": labPage(), "about/index.html": aboutPage(), "contact/index.html": contactPage() };
+  const out = { "admin/index.html": adminPage(), "index.html": home(), "services/index.html": servicesPage(), "work/index.html": workIndex(), "apps/index.html": appsPage(), "store/index.html": storeIndex(), "lab/index.html": labPage(), "about/index.html": aboutPage(), "contact/index.html": contactPage(), "free/index.html": freePage() };
   for (const w of work) out[`work/${w.id}/index.html`] = workPage(w);
   for (const p of products) out[`store/${p.id}/index.html`] = productPage(p);
   return out;

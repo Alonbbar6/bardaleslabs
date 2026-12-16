@@ -43,16 +43,20 @@ function initForm(form) {
     if (!form.reportValidity()) return;
     const data = Object.fromEntries(new FormData(form));
     if (data.website) return; // honeypot
+    const lead = form.dataset.lead !== undefined;
+    if (lead) { data.message = [data.about, data.phone && `Phone: ${data.phone}`].filter(Boolean).join("\n\n") || `${data.interest} request`; delete data.about; }
+    const subject = `${lead ? data.interest : "Call request"} — ${data.company || data.name}`;
     status.className = "form__status"; status.textContent = "Sending…";
     const btn = form.querySelector("button"); btn.disabled = true;
     try {
       const r = await fetch("/api/contact", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...data, page: location.pathname }) });
       if (!r.ok) throw new Error(await r.text());
-      status.classList.add("is-ok"); status.textContent = "Thanks — you'll hear from Alonso within one business day."; form.reset();
+      status.classList.add("is-ok"); status.textContent = form.dataset.ok || "Thanks — you'll hear from Alonso within one business day."; form.reset();
+      if (lead) { form.classList.add("is-done"); window.blTrack?.(`lead:${data.interest.toLowerCase()}`); }
     } catch {
       // no backend (local dev / not configured yet): hand off to the mail client with everything filled in
       const body = `Name: ${data.name}\nEmail: ${data.email}\nCompany: ${data.company || "-"}\nInterest: ${data.interest || "-"}\n\n${data.message}`;
-      location.href = `mailto:alonso@bardaleslabs.com?subject=${encodeURIComponent(`Call request — ${data.company || data.name}`)}&body=${encodeURIComponent(body)}`;
+      location.href = `mailto:alonso@bardaleslabs.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       status.classList.add("is-ok"); status.textContent = "Opening your email app — send the message and we'll reply within one business day.";
     } finally { btn.disabled = false; }
   });

@@ -21,7 +21,7 @@ export async function onRequestPost({ request, env }) {
       from: env.CONTACT_FROM || "BardalesLabs <site@bardaleslabs.com>",
       to: [env.CONTACT_TO || "alonso@bardaleslabs.com"],
       reply_to: email,
-      subject: `Call request — ${company || name}`,
+      subject: `${interest === "Free landing page" ? interest : "Call request"} — ${company || name}`,
       html,
     }),
   });

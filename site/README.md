@@ -22,6 +22,7 @@ npm run deploy     # wrangler pages deploy dist --project-name bardaleslabs
 | `src/data/about.js` | bio, principles, timeline, capabilities |
 | `src/agents.js` | lead-gen agent roster + demo script shown in the office |
 | `src/render/*.mjs` | HTML templates (layout, components, pages) |
+| `src/render/pages.mjs` → `freePage()` | `/free/` offer landing page (free landing page for the first 10 clients). Signups post to `/api/contact` with interest "Free landing page" and land in the admin inbox. |
 
 Add a project = one object in `work.js`. Add a product = one object in `products.js`. Re-run `npm run gen`.
 

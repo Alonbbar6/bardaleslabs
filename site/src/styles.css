@@ -195,6 +195,18 @@ address { font-style: normal; color: var(--mute); margin-top: 24px; line-height:
 .fan__btn--prev { left: var(--pad); } .fan__btn--next { right: var(--pad); }
 @media (max-width: 900px) { .results__grid { grid-template-columns: 1fr 1fr; } .fan__stage { height: 400px; } .fan__card { width: 280px; left: -140px; height: 340px; } .mission { padding-block: 70px 40px; } }
 
+/* offer landing page */
+.offer { display: grid; grid-template-columns: minmax(0, 7fr) minmax(320px, 5fr); gap: 48px; align-items: start; padding-block: 72px 80px; }
+.offer h1 { font-size: clamp(1.9rem, 3.7vw, 3.1rem); line-height: 1.1; text-wrap: balance; } .offer h1 span { color: var(--accent-2); }
+.offer__ticks { list-style: none; padding: 0; margin: 26px 0 0; display: flex; flex-wrap: wrap; gap: 10px 22px; font-weight: 600; }
+.offer__ticks li { padding-left: 26px; position: relative; } .offer__ticks li::before { content: ""; position: absolute; left: 2px; top: .3em; width: 12px; height: 6px; border-left: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: rotate(-45deg); }
+.form--lead { scroll-margin-top: 84px; } .form--lead h2 { font-size: 1.3rem; margin: 0 0 2px; } .form--lead .btn { justify-self: stretch; text-align: center; padding-block: 14px; }
+.form .opt { font-size: .78rem; opacity: .7; } .form__note { margin: 0; font-size: .8rem; color: var(--mute); }
+.form--lead.is-done > :not(h2, .form__status) { display: none; } .form--lead.is-done .form__status { font-size: 1.1rem; }
+.faq { display: grid; gap: 10px; max-width: 760px; } .faq details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
+.faq summary { cursor: pointer; font-weight: 600; } .faq details p { color: var(--mute); margin: 10px 0 0; }
+@media (max-width: 900px) { .offer { grid-template-columns: 1fr; gap: 28px; padding-block: 36px 56px; } }
+
 /* reveals */
 .js [data-reveal] { opacity: 0; transform: translateY(18px); }
 .js [data-reveal].is-in { opacity: 1; transform: none; transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }

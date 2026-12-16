@@ -33,8 +33,22 @@ export function footer() {
 </footer>`;
 }
 
-/** Full document. */
-export function page({ title, description, body, active = "", pageId, image = "/office-poster.jpg" }) {
+// Landing pages: no menu and no links away from the offer, one button back to the form.
+export const bareNav = (label, href) => html`<header class="nav" data-nav>
+  <a class="brand" href="/">Bardales<span>Labs</span></a>
+  <a href="${href}" class="btn btn--sm">${esc(label)}</a>
+</header>`;
+
+export const bareFooter = (note = "") => html`<footer class="foot wrap">
+  <div>
+    <a class="brand" href="/">Bardales<span>Labs</span></a>
+    <p class="muted">Run by ${esc(company.founder.name)}, ${esc(company.founder.location)}. <a href="mailto:${company.founder.email}">${company.founder.email}</a></p>
+  </div>
+  <p class="muted small">© <span data-year></span> BardalesLabs. ${esc(note)}</p>
+</footer>`;
+
+/** Full document. `bare: { label, href, note }` swaps the site nav and footer for landing-page chrome. */
+export function page({ title, description, body, active = "", pageId, image = "/office-poster.jpg", bare = null }) {
   return html`<!doctype html>
 <html lang="en">
 <head>
@@ -50,11 +64,11 @@ export function page({ title, description, body, active = "", pageId, image = "/
 </head>
 <body data-page="${pageId}">
 <a class="skip" href="#main">Skip to content</a>
-${nav(active)}
+${bare ? bareNav(bare.label, bare.href) : nav(active)}
 <main id="main">
 ${body}
 </main>
-${footer()}
+${bare ? bareFooter(bare.note) : footer()}
 <script type="module" src="/src/main.js"></script>
 <script defer src="/t.js" data-property="bardaleslabs"></script>
 </body>
