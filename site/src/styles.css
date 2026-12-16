@@ -218,7 +218,7 @@ address { font-style: normal; color: var(--mute); margin-top: 24px; line-height:
 .mock__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding-top: 40px; } .mock__cards i { height: 62px; border-radius: 8px; background: #1c212c; border: 1px solid var(--line); }
 .mock__proof { display: flex; gap: 14px; align-items: center; } .mock__proof i { width: 54px; height: 18px; border-radius: 5px; background: #2a3040; }
 .mock__cta { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-right: 120px; } .mock__cta .l { flex: 1; margin: 0; max-width: 46%; } .mock__cta .mock__btn { margin: 0; }
-@media (max-width: 900px) { .offer { padding-block: 32px 48px; } .offer__head { margin-bottom: 24px; } .offer__grid { grid-template-columns: 1fr; gap: 32px; } .form--lead { position: static; order: -1; } .mock__cta { padding-right: 20px; padding-top: 40px; } }
+@media (max-width: 900px) { .offer { padding-block: 32px 48px; } .offer__head { margin-bottom: 24px; } .offer__grid { grid-template-columns: 1fr; gap: 32px; } .form--lead { position: static; order: -1; } .mock__cta { padding-right: 20px; padding-top: 40px; } .mock__proof i:nth-child(n+4) { display: none; } }
 
 /* reveals */
 .js [data-reveal] { opacity: 0; transform: translateY(18px); }
