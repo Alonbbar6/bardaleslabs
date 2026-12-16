@@ -362,7 +362,7 @@ export function freePage() {
 <section class="offer wrap">
   <header class="offer__head">
     <p class="eyebrow">Free for our first 10 clients</p>
-    <h1>Stop wasting your time. <span>Get your landing page, no money down.</span> First draft within 24 hours, with 2 free revisions.</h1>
+    <h1><span class="h-sm">Stop wasting your time.</span> <span class="h-xl">Get your landing page, no&nbsp;money&nbsp;down.</span> <span class="h-md">First draft within <b>24 hours</b>, with <b>2&nbsp;free&nbsp;revisions</b>.</span></h1>
   </header>
   <div class="offer__grid">
     <figure class="mock">
