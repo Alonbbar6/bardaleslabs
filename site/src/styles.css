@@ -199,23 +199,26 @@ address { font-style: normal; color: var(--mute); margin-top: 24px; line-height:
 .offer { padding-block: 64px 72px; }
 .offer__head { max-width: 980px; margin-bottom: 40px; }
 .offer h1 { font-size: clamp(1.9rem, 4.2vw, 3.4rem); line-height: 1.08; text-wrap: balance; margin: 0; } .offer h1 span { color: var(--accent-2); }
-.offer__grid { display: grid; grid-template-columns: minmax(300px, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
+.offer__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(300px, 5fr); gap: 48px; align-items: start; }
 .form--lead { scroll-margin-top: 84px; position: sticky; top: 84px; } .form--lead input { font-size: 1.05rem; padding-block: 14px; }
 .form--lead .btn { justify-self: stretch; text-align: center; padding-block: 15px; font-size: 1.05rem; }
 .form__note { margin: 0; font-size: .8rem; color: var(--mute); }
 .form--lead.is-done > :not(.form__status) { display: none; } .form--lead.is-done .form__status { font-size: 1.1rem; }
-.guide { margin: 0; } .guide h2 { margin-bottom: 18px; }
-.guide__page { list-style: none; margin: 0; padding: 14px; display: grid; gap: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
-.guide__row { display: grid; grid-template-columns: 28px minmax(0, 1fr) 96px; gap: 14px; align-items: center; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
-.guide__n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: .85rem; font-weight: 600; background: var(--accent); color: #fff; }
-.guide__row p { margin: 2px 0 0; color: var(--mute); font-size: .92rem; }
-/* tiny wireframe of each part */
-.guide__row i { height: 34px; border-radius: 6px; background: repeating-linear-gradient(180deg, #2a3040 0 5px, transparent 5px 11px); opacity: .9; }
-.guide__row--h i { background: linear-gradient(#e6e9ef, #e6e9ef) 0 4px / 100% 9px no-repeat, linear-gradient(#2a3040, #2a3040) 0 22px / 62% 6px no-repeat; }
-.guide__row--o i { background: linear-gradient(#2a3040, #2a3040) 0 0 / 46% 100% no-repeat, linear-gradient(#2a3040, #2a3040) 100% 0 / 46% 100% no-repeat; }
-.guide__row--p i { background: radial-gradient(circle at 14% 50%, #2a3040 10px, transparent 11px), radial-gradient(circle at 50% 50%, #2a3040 10px, transparent 11px), radial-gradient(circle at 86% 50%, #2a3040 10px, transparent 11px); }
-.guide__row--b i { background: var(--accent); width: 72%; height: 24px; justify-self: start; }
-@media (max-width: 900px) { .offer { padding-block: 32px 48px; } .offer__head { margin-bottom: 24px; } .offer__grid { grid-template-columns: 1fr; gap: 32px; } .form--lead { position: static; } .guide__row { grid-template-columns: 28px minmax(0, 1fr) 64px; } }
+/* visual: wireframe of the page we build, in a browser frame */
+.mock { margin: 0; } .mock figcaption { color: var(--mute); font-size: .9rem; margin-top: 12px; }
+.mock__bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: #1c212c; border: 1px solid var(--line); border-bottom: 0; border-radius: 14px 14px 0 0; }
+.mock__bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a4150; } .mock__bar span { margin-left: 10px; flex: 1; max-width: 260px; background: var(--bg); border-radius: 6px; padding: 3px 12px; font-size: .78rem; color: var(--mute); }
+.mock__body { background: var(--panel); border: 1px solid var(--line); border-radius: 0 0 14px 14px; padding: 14px; display: grid; gap: 12px; }
+.mock__sec { position: relative; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 22px 20px; }
+.tag { position: absolute; right: 10px; top: 10px; font-size: .72rem; font-weight: 600; letter-spacing: .04em; color: #fff; background: var(--accent); border-radius: 999px; padding: 3px 10px; }
+.l { display: block; height: 10px; border-radius: 5px; background: #2a3040; margin-bottom: 9px; } .l--xl { height: 18px; width: 92%; background: #e6e9ef; } .l--lg { width: 70%; } .l--sm { width: 44%; }
+.mock__btn { display: block; width: 110px; height: 30px; border-radius: 8px; background: var(--accent); margin-top: 16px; }
+.mock__hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: center; padding-block: 34px; }
+.mock__img { aspect-ratio: 4 / 3; border-radius: 10px; background: linear-gradient(135deg, #24304a, #1a2030 60%), var(--panel); background: radial-gradient(circle at 72% 30%, #6ea0ff 0 9%, transparent 10%), linear-gradient(160deg, transparent 55%, #2f4270 56%), linear-gradient(200deg, transparent 62%, #3f5a99 63%), #1c2538; }
+.mock__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding-top: 40px; } .mock__cards i { height: 62px; border-radius: 8px; background: #1c212c; border: 1px solid var(--line); }
+.mock__proof { display: flex; gap: 14px; align-items: center; } .mock__proof i { width: 54px; height: 18px; border-radius: 5px; background: #2a3040; }
+.mock__cta { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-right: 120px; } .mock__cta .l { flex: 1; margin: 0; max-width: 46%; } .mock__cta .mock__btn { margin: 0; }
+@media (max-width: 900px) { .offer { padding-block: 32px 48px; } .offer__head { margin-bottom: 24px; } .offer__grid { grid-template-columns: 1fr; gap: 32px; } .form--lead { position: static; order: -1; } .mock__cta { padding-right: 20px; padding-top: 40px; } }
 
 /* reveals */
 .js [data-reveal] { opacity: 0; transform: translateY(18px); }

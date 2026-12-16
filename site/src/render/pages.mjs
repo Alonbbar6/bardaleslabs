@@ -358,14 +358,6 @@ export function contactPage() {
 
 // ---------------- free landing page offer (email-list signup: headline, one email field, one button)
 export function freePage() {
-  // the structure every page we build follows, drawn as a page wireframe
-  const structure = [
-    ["Headline", "Says what the visitor gets, in one line.", "h"],
-    ["The offer", "What it is, what it costs and why now.", "o"],
-    ["Proof", "Past work and the people who trusted it.", "p"],
-    ["How it works", "Three steps, so nothing feels like a risk.", "s"],
-    ["One button", "A single action. Nothing else to click.", "b"],
-  ];
   const body = html`
 <section class="offer wrap">
   <header class="offer__head">
@@ -373,11 +365,17 @@ export function freePage() {
     <h1>Stop wasting your time. <span>Get your landing page, no money down.</span> First draft within 24 hours, with 2 free revisions.</h1>
   </header>
   <div class="offer__grid">
-    ${leadForm({ interest: "Free landing page", button: "Get started", note: "No card needed. By signing up you agree to get emails from BardalesLabs. Unsubscribe any time.", ok: "You're in. Check your inbox: we'll email you to get your page started." })}
-    <figure class="guide">
-      <figcaption><p class="eyebrow">How we build your page</p><h2>The same five parts, every time.</h2></figcaption>
-      <ol class="guide__page">${structure.map(([t, d, k], i) => html`<li class="guide__row guide__row--${k}"><span class="guide__n">${i + 1}</span><div><b>${esc(t)}</b><p>${esc(d)}</p></div><i aria-hidden="true"></i></li>`)}</ol>
+    <figure class="mock">
+      <div class="mock__bar" aria-hidden="true"><i></i><i></i><i></i><span>yourbusiness.com</span></div>
+      <div class="mock__body" role="img" aria-label="Wireframe of the landing page we build: a headline with one button, the offer, proof, and a final button.">
+        <div class="mock__sec mock__hero"><div><b class="l l--xl"></b><b class="l l--lg"></b><b class="l l--sm"></b><em class="mock__btn"></em></div><div class="mock__img"></div><span class="tag">Headline</span></div>
+        <div class="mock__sec mock__cards"><i></i><i></i><i></i><span class="tag">Offer</span></div>
+        <div class="mock__sec mock__proof"><i></i><i></i><i></i><i></i><span class="tag">Proof</span></div>
+        <div class="mock__sec mock__cta"><b class="l l--lg"></b><em class="mock__btn"></em><span class="tag">One button</span></div>
+      </div>
+      <figcaption>How we lay out your page</figcaption>
     </figure>
+    ${leadForm({ interest: "Free landing page", button: "Get started", note: "No card needed. By signing up you agree to get emails from BardalesLabs. Unsubscribe any time.", ok: "You're in. Check your inbox: we'll email you to get your page started." })}
   </div>
 </section>
 
