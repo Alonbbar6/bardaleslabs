@@ -377,10 +377,10 @@ export function freePage() {
     ["offer", "Make an undeniable offer", "I turn that into an offer that is hard to say no to."],
   ];
   const after = [
-    ["social", "Social media outreach", "I reach those people on social media."],
-    ["visit", "They get sent to your website", "Everyone who clicks lands on your page."],
-    ["signup", "Email sign-up", "The page asks for one thing: their email."],
-    ["emails", "Retarget them with emails", "I follow up by email until they are ready to buy."],
+    ["social", "Social media outreach", "You reach those people with social media posts and ads."],
+    ["visit", "They get sent to your website", "Everyone who clicks lands on your new page."],
+    ["signup", "Email sign-up", "Your page asks for one thing: their email."],
+    ["emails", "Retarget them with emails", "You follow up by email until they are ready to buy."],
   ];
   const stepCard = ([k, t, d], n) => html`<li class="gstep"><svg viewBox="0 0 200 130" role="img" aria-label="${esc(t)}">${art[k]}</svg><p class="gstep__n">Step ${n}</p><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`;
   const body = html`
@@ -406,9 +406,9 @@ export function freePage() {
 </section>
 
 <section class="guide wrap">
-  <p class="hand guide__label">First, before I build anything</p>
+  <p class="hand guide__label">How I set up your website</p>
   <ol class="ggrid ggrid--3">${before.map((b, i) => stepCard(b, i + 1))}</ol>
-  <p class="hand guide__label">Then, once your website is built</p>
+  <p class="hand guide__label">A preview of what you can do after I build your site</p>
   <ol class="ggrid ggrid--4">${after.map((a, i) => stepCard(a, i + 4))}</ol>
 </section>`;
   return page({ title: "Free landing page, no money down — BardalesLabs", description: "Get a landing page for your business with no money down. First draft within 24 hours and 2 free revisions. Free for our first 10 clients.", body, pageId: "free", bare: { note: "" },
