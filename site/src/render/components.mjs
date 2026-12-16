@@ -52,14 +52,9 @@ export const contactForm = ({ interest = "", prompt = "What do you need built, s
   <p class="form__status" data-form-status aria-live="polite"></p>
 </form>`;
 
-// Email-list signup for an offer page. Posts to /api/contact like the contact form; shared.js builds the message.
-export const leadForm = ({ interest, title, button, note, ok }) => html`<form class="form form--lead" id="claim" data-form data-lead data-ok="${esc(ok)}" novalidate>
-  <h2>${esc(title)}</h2>
-  <label>Your name<input name="name" required autocomplete="name" /></label>
-  <label>Business name<input name="company" required autocomplete="organization" /></label>
-  <label>Email<input name="email" type="email" required autocomplete="email" inputmode="email" /></label>
-  <label><span>Phone <span class="opt">(optional)</span></span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" /></label>
-  <label><span>What does your business do? <span class="opt">(optional)</span></span><textarea name="about" rows="3"></textarea></label>
+// Email-list signup for an offer page: one email field, one button. Posts to /api/contact, which accepts email-only for this interest.
+export const leadForm = ({ interest, button, note, ok }) => html`<form class="form form--lead" id="claim" data-form data-lead data-ok="${esc(ok)}" novalidate>
+  <label>Your email<input name="email" type="email" required autocomplete="email" inputmode="email" placeholder="you@yourbusiness.com" /></label>
   <input type="hidden" name="interest" value="${esc(interest)}" />
   <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
   <button class="btn" type="submit" data-track="lead:submit">${esc(button)}</button>

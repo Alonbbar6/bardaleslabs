@@ -44,8 +44,8 @@ function initForm(form) {
     const data = Object.fromEntries(new FormData(form));
     if (data.website) return; // honeypot
     const lead = form.dataset.lead !== undefined;
-    if (lead) { data.message = [data.about, data.phone && `Phone: ${data.phone}`].filter(Boolean).join("\n\n") || `${data.interest} request`; delete data.about; }
-    const subject = `${lead ? data.interest : "Call request"} — ${data.company || data.name}`;
+    if (lead) { data.name = ""; data.message = `${data.interest} request`; }
+    const subject = `${lead ? data.interest : "Call request"} — ${data.company || data.name || data.email}`;
     status.className = "form__status"; status.textContent = "Sending…";
     const btn = form.querySelector("button"); btn.disabled = true;
     try {

@@ -5,7 +5,8 @@ export async function onRequestPost({ request, env }) {
   try { data = await request.json(); } catch { return new Response("bad json", { status: 400 }); }
   const { name = "", email = "", company = "", message = "", interest = "", website = "", page = "" } = data;
   if (website) return new Response("ok", { status: 200 }); // honeypot: pretend success
-  if (!name.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !message.trim()) return new Response("missing fields", { status: 422 });
+  const lead = interest === "Free landing page"; // offer signup: an email is all we ask for
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || (!lead && (!name.trim() || !message.trim()))) return new Response("missing fields", { status: 422 });
   // always keep a copy in the admin inbox, even when email isn't configured
   if (env.DB) await env.DB.prepare("INSERT INTO inbox (ts, name, email, company, interest, message, page) VALUES (?,?,?,?,?,?,?)").bind(Date.now(), name, email, company, interest, message, page).run().catch(() => {});
   if (!env.RESEND_API_KEY) return Response.json({ ok: true, stored: true, mailed: false });
@@ -21,7 +22,7 @@ export async function onRequestPost({ request, env }) {
       from: env.CONTACT_FROM || "BardalesLabs <site@bardaleslabs.com>",
       to: [env.CONTACT_TO || "alonso@bardaleslabs.com"],
       reply_to: email,
-      subject: `${interest === "Free landing page" ? interest : "Call request"} — ${company || name}`,
+      subject: `${lead ? interest : "Call request"} — ${company || name || email}`,
       html,
     }),
   });
