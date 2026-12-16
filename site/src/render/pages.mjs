@@ -356,20 +356,17 @@ export function contactPage() {
   return page({ title: "Contact — BardalesLabs", description: "Book a call with BardalesLabs.", body, active: "/contact/", pageId: "contact", depth: 1 });
 }
 
-// ---------------- free landing page offer: headline on top, images on the left, sign-up on the right
+// ---------------- free landing page offer: clean corporate style (one typeface, white, black buttons, one blue accent)
 export function freePage() {
-  const bars = html`<b class="l l--xl"></b><b class="l l--lg"></b><b class="l l--sm"></b>`;
-  // step-by-step guide: small drawn pictures, one per step (ink #1d1c1a, grey #d9d5cc, blue #2456b8, orange #f2a63b)
-  const person = (x, fill) => `<circle cx="${x}" cy="52" r="11" fill="${fill}"/><path d="M${x - 18} 90c2-16 34-16 36 0z" fill="${fill}"/>`;
-  const env = (x, y) => `<rect x="${x}" y="${y}" width="72" height="46" rx="5" fill="#fff" stroke="#1d1c1a" stroke-width="3"/><path d="M${x + 3} ${y + 5}l33 22 33-22" fill="none" stroke="#1d1c1a" stroke-width="3" stroke-linejoin="round"/>`;
-  const art = {
-    research: `${person(52, "#d9d5cc")}${person(100, "#2456b8")}${person(148, "#d9d5cc")}<circle cx="100" cy="64" r="36" fill="none" stroke="#1d1c1a" stroke-width="5"/><path d="M126 90l22 22" stroke="#1d1c1a" stroke-width="8" stroke-linecap="round"/>`,
-    value: `<path d="M100 20l34 30-34 48-34-48z" fill="#2456b8"/><path d="M66 50h68M84 50l16-30 16 30-16 48z" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M40 30l6 6M160 30l-6 6M34 62h9M157 62h9" stroke="#f2a63b" stroke-width="4" stroke-linecap="round"/><rect x="62" y="108" width="76" height="7" rx="3.5" fill="#d9d5cc"/>`,
-    offer: `<g transform="rotate(-6 100 65)"><rect x="38" y="34" width="124" height="62" rx="10" fill="#f2a63b"/><rect x="45" y="41" width="110" height="48" rx="6" fill="none" stroke="#1d1c1a" stroke-width="2" stroke-dasharray="5 5"/><text x="100" y="75" text-anchor="middle" font-size="28" font-weight="800" fill="#1d1c1a">FREE</text></g><path d="M30 26l5 9 9 5-9 5-5 9-5-9-9-5 9-5zM168 92l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#2456b8"/>`,
-    social: `<rect x="70" y="10" width="60" height="110" rx="10" fill="#fff" stroke="#1d1c1a" stroke-width="4"/><rect x="79" y="24" width="42" height="36" rx="4" fill="#2456b8"/><rect x="79" y="68" width="42" height="6" rx="3" fill="#d9d5cc"/><rect x="79" y="80" width="28" height="6" rx="3" fill="#d9d5cc"/><rect x="79" y="96" width="42" height="12" rx="4" fill="#1d1c1a"/><circle cx="154" cy="38" r="16" fill="#f2a63b"/><path d="M154 46c-9-6-9-14-4-14 2 0 3 1 4 3 1-2 2-3 4-3 5 0 5 8-4 14z" fill="#1d1c1a"/><circle cx="44" cy="76" r="14" fill="#d9d5cc"/><path d="M38 76h12M44 70v12" stroke="#1d1c1a" stroke-width="3" stroke-linecap="round"/>`,
-    visit: `<rect x="20" y="30" width="40" height="72" rx="7" fill="#fff" stroke="#1d1c1a" stroke-width="4"/><rect x="27" y="40" width="26" height="22" rx="3" fill="#2456b8"/><rect x="27" y="68" width="26" height="5" rx="2.5" fill="#d9d5cc"/><path d="M70 66h34M94 54l12 12-12 12" fill="none" stroke="#f2a63b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="116" y="26" width="68" height="80" rx="6" fill="#fff" stroke="#1d1c1a" stroke-width="4"/><path d="M116 42h68" stroke="#1d1c1a" stroke-width="3"/><rect x="125" y="52" width="50" height="9" rx="3" fill="#1d1c1a"/><rect x="125" y="67" width="36" height="5" rx="2.5" fill="#d9d5cc"/><rect x="125" y="82" width="30" height="14" rx="4" fill="#2456b8"/>`,
-    signup: `<rect x="28" y="26" width="144" height="32" rx="7" fill="#fff" stroke="#1d1c1a" stroke-width="3"/><text x="40" y="47" font-size="13" fill="#8c8579">you@email.com</text><rect x="28" y="68" width="144" height="34" rx="7" fill="#f2a63b"/><text x="100" y="90" text-anchor="middle" font-size="15" font-weight="800" fill="#1d1c1a">Start here</text><path d="M150 96l4 22 6-8 10-2z" fill="#1d1c1a" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>`,
-    emails: `${env(26, 22)}${env(62, 42)}${env(98, 62)}<circle cx="170" cy="62" r="14" fill="#2456b8"/><text x="170" y="68" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">3</text>`,
+  const icon = (d) => `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const icons = {
+    research: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/><circle cx="11" cy="9.500" r="2"/><path d="M7.500 14.500c.8-1.600 2-2.300 3.500-2.300s2.700.7 3.500 2.300"/>',
+    value: '<path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4 7.500 9 12 20l4.500-11L15 4"/>',
+    offer: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.500"/>',
+    social: '<path d="M4 10v4h3l7 4V6l-7 4z"/><path d="M17.500 9a4 4 0 0 1 0 6M8 14v4"/>',
+    visit: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18"/><path d="m11 11 5 2-2 1-1 2z"/>',
+    signup: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    emails: '<path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/>',
   };
   const before = [
     ["research", "Target market research", "I find out who your best customers are and where they spend their time."],
@@ -382,37 +379,36 @@ export function freePage() {
     ["signup", "Email sign-up", "Your page asks for one thing: their email."],
     ["emails", "Retarget them with emails", "You follow up by email until they are ready to buy."],
   ];
-  const stepCard = ([k, t, d], n) => html`<li class="gstep"><svg viewBox="0 0 200 130" role="img" aria-label="${esc(t)}">${art[k]}</svg><p class="gstep__n">Step ${n}</p><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`;
+  const step = ([k, t, d], n) => html`<li class="lp-step"><div class="lp-step__top"><span>${String(n).padStart(2, "0")}</span>${icon(icons[k])}</div><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`;
   const body = html`
-<section class="offer wrap">
-  <header class="offer__head">
-    <h1><span class="h-sm">Stop wasting your time.</span> <span class="h-xl">Get your landing page, no&nbsp;money&nbsp;down.</span> <span class="h-md">First draft within <b>24 hours</b>, with <b>2&nbsp;free&nbsp;revisions</b>.</span></h1>
-  </header>
-  <div class="offer__grid">
-    <div class="offer__visual">
-      <p class="hand offer__scribble">Free for our first 10 clients</p>
-      <div class="sheets" role="img" aria-label="Three sheets of paper: your landing page first draft, revision 1 and revision 2.">
-        <div class="sheet sheet--3"><p class="hand">Revision 2</p>${bars}<div class="sheet__row"><i></i><i></i></div><p class="hand sheet__ok">Live ✓</p></div>
-        <div class="sheet sheet--2"><p class="hand">Revision 1</p>${bars}<div class="sheet__row"><i></i><i></i><i></i></div><b class="l l--lg"></b></div>
-        <div class="sheet sheet--1"><p class="hand sheet__title">Your landing page</p><p class="hand sheet__sub">first draft · 24 hours</p>${bars}<em class="sheet__btn"></em><div class="sheet__img"></div></div>
+<section class="lp-hero wrap">
+  <p class="lp-pill">Free for our first 10 clients</p>
+  <h1><span class="h-sm">Stop wasting your time.</span> <span class="h-xl">Get your landing page, no&nbsp;money&nbsp;down.</span> <span class="h-md">First draft within <b>24 hours</b>, with <b>2&nbsp;free&nbsp;revisions</b>.</span></h1>
+  <div class="lp-hero__grid">
+    <figure class="lp-browser" role="img" aria-label="Example of a landing page we build: a clear headline, one button, and new leads arriving from the website and social media.">
+      <div class="lp-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>yourbusiness.com</span></div>
+      <div class="lp-site" aria-hidden="true">
+        <div class="lp-site__nav"><b>Your Business</b><span>Services</span><span>Reviews</span><span>Contact</span><em>Get a quote</em></div>
+        <div class="lp-site__hero">
+          <div><p class="lp-site__h">More customers, booked online.</p><p class="lp-site__p">One clear offer. One button. Enquiries sent straight to you.</p><em>Get a free quote</em></div>
+          <div class="lp-site__panel"><div class="lp-toast"><b>New lead</b><span>Just now · from your website</span></div><div class="lp-toast"><b>New lead</b><span>12 min ago · from Instagram</span></div><div class="lp-toast"><b>New lead</b><span>1 hr ago · from Facebook</span></div></div>
+        </div>
       </div>
-    </div>
+    </figure>
     ${leadForm({ interest: "Free landing page", button: "Start here", note: "No card needed. By clicking Start here you agree to get emails from BardalesLabs. Unsubscribe any time.", ok: "You're in. Check your inbox: we'll email you to get your page started." })}
   </div>
 </section>
 
-<section class="offer-how">
-  <div class="wrap"><h2>This is how I build your website to get you more leads for your business.</h2></div>
-</section>
+<section class="lp-band"><div class="wrap"><h2>This is how I build your website to get you more leads for your business.</h2></div></section>
 
-<section class="guide wrap">
-  <p class="hand guide__label">How I set up your website</p>
-  <ol class="ggrid ggrid--3">${before.map((b, i) => stepCard(b, i + 1))}</ol>
-  <p class="hand guide__label">A preview of what you can do after I build your site</p>
-  <ol class="ggrid ggrid--4">${after.map((a, i) => stepCard(a, i + 4))}</ol>
+<section class="lp-steps wrap">
+  <h3 class="lp-steps__label">How I set up your website</h3>
+  <ol class="lp-grid lp-grid--3">${before.map((x, i) => step(x, i + 1))}</ol>
+  <h3 class="lp-steps__label">A preview of what you can do after I build your site</h3>
+  <ol class="lp-grid lp-grid--4">${after.map((x, i) => step(x, i + 4))}</ol>
 </section>`;
   return page({ title: "Free landing page, no money down — BardalesLabs", description: "Get a landing page for your business with no money down. First draft within 24 hours and 2 free revisions. Free for our first 10 clients.", body, pageId: "free", bare: { note: "" },
-    head: '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Roboto+Slab:wght@600;700&display=swap" />' });
+    head: '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />' });
 }
 
 // ---------------- admin (standalone SPA; no public chrome, no indexing)
