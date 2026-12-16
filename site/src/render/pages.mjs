@@ -377,8 +377,8 @@ export function freePage() {
   </div>
 </section>
 
-<section class="offer-how wrap">
-  <h2>This is how I build your website to get you more leads for your business.</h2>
+<section class="offer-how">
+  <div class="wrap"><h2>This is how I build your website to get you more leads for your business.</h2></div>
 </section>`;
   return page({ title: "Free landing page, no money down — BardalesLabs", description: "Get a landing page for your business with no money down. First draft within 24 hours and 2 free revisions. Free for our first 10 clients.", body, pageId: "free", bare: { note: "" },
     head: '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Roboto+Slab:wght@600;700&display=swap" />' });
