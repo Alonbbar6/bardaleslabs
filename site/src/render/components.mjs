@@ -52,16 +52,13 @@ export const contactForm = ({ interest = "", prompt = "What do you need built, s
   <p class="form__status" data-form-status aria-live="polite"></p>
 </form>`;
 
-// Email-list signup card for an offer page: banner, one email field, one button. Posts to /api/contact (email-only for this interest).
-export const leadForm = ({ interest, banner, button, after, ps, note, ok }) => html`<form class="form form--lead" id="claim" data-form data-lead data-ok="${esc(ok)}" novalidate>
-  <p class="form__banner">${esc(banner)}</p>
-  <label><span>Email <span class="req" aria-hidden="true">*</span></span><input name="email" type="email" required autocomplete="email" inputmode="email" /></label>
+// Email-list signup for an offer page: one email field and one button in a row. Posts to /api/contact (email-only for this interest).
+export const leadForm = ({ interest, button, note, ok }) => html`<form class="form form--lead" id="claim" data-form data-lead data-ok="${esc(ok)}" novalidate>
+  <label><span>Email <span class="req" aria-hidden="true">*</span></span><input name="email" type="email" required autocomplete="email" inputmode="email" placeholder="you@yourbusiness.com" /></label>
   <input type="hidden" name="interest" value="${esc(interest)}" />
   <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
   <button class="btn" type="submit" data-track="lead:submit">${esc(button)}</button>
   <p class="form__status" data-form-status aria-live="polite"></p>
-  <p class="form__after">${esc(after)}</p>
-  <p class="form__after">${esc(ps)}</p>
   <p class="form__note">${esc(note)}</p>
 </form>`;
 

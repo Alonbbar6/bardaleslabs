@@ -356,7 +356,7 @@ export function contactPage() {
   return page({ title: "Contact — BardalesLabs", description: "Book a call with BardalesLabs.", body, active: "/contact/", pageId: "contact", depth: 1 });
 }
 
-// ---------------- free landing page offer: classic opt-in layout (centered headline, visual left, email card right)
+// ---------------- free landing page offer: F-shaped layout, all left-aligned (headline, then image, then email + button)
 export function freePage() {
   const bars = html`<b class="l l--xl"></b><b class="l l--lg"></b><b class="l l--sm"></b>`;
   const body = html`
@@ -366,14 +366,14 @@ export function freePage() {
   </header>
   <div class="offer__grid">
     <div class="offer__visual">
-      <p class="hand offer__scribble">Free for our first 10 clients <svg viewBox="0 0 60 34" width="52" height="30" aria-hidden="true"><path d="M3 6c18-6 38 0 48 18M51 24l-11-3M51 24l3-11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+      <p class="hand offer__scribble">Free for our first 10 clients</p>
       <div class="sheets" role="img" aria-label="Three sheets of paper: your landing page first draft, revision 1 and revision 2.">
         <div class="sheet sheet--3"><p class="hand">Revision 2</p>${bars}<div class="sheet__row"><i></i><i></i></div><p class="hand sheet__ok">Live ✓</p></div>
         <div class="sheet sheet--2"><p class="hand">Revision 1</p>${bars}<div class="sheet__row"><i></i><i></i><i></i></div><b class="l l--lg"></b></div>
         <div class="sheet sheet--1"><p class="hand sheet__title">Your landing page</p><p class="hand sheet__sub">first draft · 24 hours</p>${bars}<em class="sheet__btn"></em><div class="sheet__img"></div></div>
       </div>
     </div>
-    ${leadForm({ interest: "Free landing page", banner: "Enter your email address and we'll send you your first draft within 24 hours", button: "Get started", after: "Then ask for up to 2 free revisions before your page goes live.", ps: "P.S. Leave your credit card at home.", note: "By clicking Get started you agree to get emails from BardalesLabs. Unsubscribe any time.", ok: "You're in. Check your inbox: we'll email you to get your page started." })}
+    ${leadForm({ interest: "Free landing page", button: "Start here", note: "No card needed. By clicking Start here you agree to get emails from BardalesLabs. Unsubscribe any time.", ok: "You're in. Check your inbox: we'll email you to get your page started." })}
   </div>
 </section>`;
   return page({ title: "Free landing page, no money down — BardalesLabs", description: "Get a landing page for your business with no money down. First draft within 24 hours and 2 free revisions. Free for our first 10 clients.", body, pageId: "free", bare: { note: "" },
