@@ -220,12 +220,18 @@ body[data-page="free"] .foot { grid-template-columns: 1fr; padding-block: 24px; 
 .sheet__row { display: flex; gap: 6px; margin: 12px 0; } .sheet__row i { flex: 1; aspect-ratio: 1; border-radius: 6px; background: var(--bg-2); border: 1px solid var(--line); }
 .form--lead { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 12px; align-items: end; background: none; border: 0; border-radius: 0; padding: 0; scroll-margin-top: 20px; }
 .form--lead label { font-weight: 700; color: var(--text); font-size: 1rem; } .form--lead .req { color: #a8492f; }
-.form--lead input { font-size: 1.05rem; padding-block: 14px; background: #fff; }
+.form--lead label { min-width: 0; } .form--lead input { font-size: 1.05rem; padding-block: 14px; background: #fff; min-width: 0; width: 100%; }
 .form--lead .btn { justify-self: stretch; padding: 14px 34px; font-size: 1.2rem; font-weight: 700; border-radius: 10px; white-space: nowrap; }
 .form--lead .form__status, .form__note { grid-column: 1 / -1; margin: 0; } .form__note { font-size: .8rem; color: var(--mute); }
 .form--lead .form__status { min-height: 0; } .form--lead .form__status:empty { display: none; }
 .form--lead.is-done > :not(.form__status) { display: none; } .form--lead.is-done .form__status { font-size: 1.15rem; }
-@media (max-width: 900px) { .offer { padding-block: 24px 40px; } .form--lead { grid-template-columns: 1fr; } }
+/* the sheets scale as one picture, so phones show exactly what desktop shows */
+.sheets { container-type: inline-size; }
+.sheets .sheet p { font-size: 4.4cqw; margin-bottom: 1.6cqw; } .sheets .sheet .sheet__sub { font-size: 3.4cqw; margin-bottom: 2.6cqw; } .sheets .sheet .sheet__ok { margin-top: 2.25cqw; }
+.sheets .l { height: 1.3cqw; margin-bottom: 1.3cqw; border-radius: 1cqw; } .sheets .l--xl { height: 2.25cqw; }
+.sheets .sheet__btn { height: 3.5cqw; margin: 2.25cqw 0; border-radius: 1cqw; } .sheets .sheet__row { gap: 1cqw; margin: 1.9cqw 0; } .sheets .sheet__row i, .sheets .sheet__img { border-radius: 1cqw; }
+.offer__scribble { font-size: clamp(1.25rem, 4.6vw, 1.7rem); }
+@media (max-width: 900px) { .offer { padding-block: 24px 40px; } .form--lead { gap: 8px; } .form--lead .btn { padding: 14px 16px; font-size: 1.05rem; } .form--lead input { font-size: 1rem; padding-inline: 10px; } }
 
 /* reveals */
 .js [data-reveal] { opacity: 0; transform: translateY(18px); }
