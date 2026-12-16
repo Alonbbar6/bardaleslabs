@@ -225,7 +225,7 @@ body[data-page="free"] .foot { grid-template-columns: 1fr; padding-block: 24px; 
 .form--lead .form__status, .form__note { grid-column: 1 / -1; margin: 0; } .form__note { font-size: .8rem; color: var(--mute); }
 .form--lead .form__status { min-height: 0; } .form--lead .form__status:empty { display: none; }
 .form--lead.is-done > :not(.form__status) { display: none; } .form--lead.is-done .form__status { font-size: 1.15rem; }
-.offer-how { background: var(--text); color: #fff; border-top: 6px solid #f2a63b; padding-block: 44px 48px; }
+.offer-how { background: #2456b8; color: #fff; padding-block: 44px 48px; }
 .offer-how .wrap { max-width: 1060px; }
 .offer-how h2 { font-family: "Roboto Slab", Rockwell, Georgia, serif; font-size: clamp(2rem, 4.6vw, 3.3rem); line-height: 1.12; letter-spacing: -0.015em; margin: 0; max-width: 22ch; text-wrap: balance; }
 /* the sheets scale as one picture, so phones show exactly what desktop shows */
