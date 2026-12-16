@@ -359,6 +359,30 @@ export function contactPage() {
 // ---------------- free landing page offer: headline on top, images on the left, sign-up on the right
 export function freePage() {
   const bars = html`<b class="l l--xl"></b><b class="l l--lg"></b><b class="l l--sm"></b>`;
+  // step-by-step guide: small drawn pictures, one per step (ink #1d1c1a, grey #d9d5cc, blue #2456b8, orange #f2a63b)
+  const person = (x, fill) => `<circle cx="${x}" cy="52" r="11" fill="${fill}"/><path d="M${x - 18} 90c2-16 34-16 36 0z" fill="${fill}"/>`;
+  const env = (x, y) => `<rect x="${x}" y="${y}" width="72" height="46" rx="5" fill="#fff" stroke="#1d1c1a" stroke-width="3"/><path d="M${x + 3} ${y + 5}l33 22 33-22" fill="none" stroke="#1d1c1a" stroke-width="3" stroke-linejoin="round"/>`;
+  const art = {
+    research: `${person(52, "#d9d5cc")}${person(100, "#2456b8")}${person(148, "#d9d5cc")}<circle cx="100" cy="64" r="36" fill="none" stroke="#1d1c1a" stroke-width="5"/><path d="M126 90l22 22" stroke="#1d1c1a" stroke-width="8" stroke-linecap="round"/>`,
+    value: `<path d="M100 20l34 30-34 48-34-48z" fill="#2456b8"/><path d="M66 50h68M84 50l16-30 16 30-16 48z" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M40 30l6 6M160 30l-6 6M34 62h9M157 62h9" stroke="#f2a63b" stroke-width="4" stroke-linecap="round"/><rect x="62" y="108" width="76" height="7" rx="3.5" fill="#d9d5cc"/>`,
+    offer: `<g transform="rotate(-6 100 65)"><rect x="38" y="34" width="124" height="62" rx="10" fill="#f2a63b"/><rect x="45" y="41" width="110" height="48" rx="6" fill="none" stroke="#1d1c1a" stroke-width="2" stroke-dasharray="5 5"/><text x="100" y="75" text-anchor="middle" font-size="28" font-weight="800" fill="#1d1c1a">FREE</text></g><path d="M30 26l5 9 9 5-9 5-5 9-5-9-9-5 9-5zM168 92l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#2456b8"/>`,
+    social: `<rect x="70" y="10" width="60" height="110" rx="10" fill="#fff" stroke="#1d1c1a" stroke-width="4"/><rect x="79" y="24" width="42" height="36" rx="4" fill="#2456b8"/><rect x="79" y="68" width="42" height="6" rx="3" fill="#d9d5cc"/><rect x="79" y="80" width="28" height="6" rx="3" fill="#d9d5cc"/><rect x="79" y="96" width="42" height="12" rx="4" fill="#1d1c1a"/><circle cx="154" cy="38" r="16" fill="#f2a63b"/><path d="M154 46c-9-6-9-14-4-14 2 0 3 1 4 3 1-2 2-3 4-3 5 0 5 8-4 14z" fill="#1d1c1a"/><circle cx="44" cy="76" r="14" fill="#d9d5cc"/><path d="M38 76h12M44 70v12" stroke="#1d1c1a" stroke-width="3" stroke-linecap="round"/>`,
+    visit: `<rect x="20" y="30" width="40" height="72" rx="7" fill="#fff" stroke="#1d1c1a" stroke-width="4"/><rect x="27" y="40" width="26" height="22" rx="3" fill="#2456b8"/><rect x="27" y="68" width="26" height="5" rx="2.5" fill="#d9d5cc"/><path d="M70 66h34M94 54l12 12-12 12" fill="none" stroke="#f2a63b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="116" y="26" width="68" height="80" rx="6" fill="#fff" stroke="#1d1c1a" stroke-width="4"/><path d="M116 42h68" stroke="#1d1c1a" stroke-width="3"/><rect x="125" y="52" width="50" height="9" rx="3" fill="#1d1c1a"/><rect x="125" y="67" width="36" height="5" rx="2.5" fill="#d9d5cc"/><rect x="125" y="82" width="30" height="14" rx="4" fill="#2456b8"/>`,
+    signup: `<rect x="28" y="26" width="144" height="32" rx="7" fill="#fff" stroke="#1d1c1a" stroke-width="3"/><text x="40" y="47" font-size="13" fill="#8c8579">you@email.com</text><rect x="28" y="68" width="144" height="34" rx="7" fill="#f2a63b"/><text x="100" y="90" text-anchor="middle" font-size="15" font-weight="800" fill="#1d1c1a">Start here</text><path d="M150 96l4 22 6-8 10-2z" fill="#1d1c1a" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>`,
+    emails: `${env(26, 22)}${env(62, 42)}${env(98, 62)}<circle cx="170" cy="62" r="14" fill="#2456b8"/><text x="170" y="68" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">3</text>`,
+  };
+  const before = [
+    ["research", "Target market research", "I find out who your best customers are and where they spend their time."],
+    ["value", "Understand your value proposition", "I pin down why they should pick you over everyone else."],
+    ["offer", "Make an undeniable offer", "I turn that into an offer that is hard to say no to."],
+  ];
+  const after = [
+    ["social", "Social media outreach", "I reach those people on social media."],
+    ["visit", "They get sent to your website", "Everyone who clicks lands on your page."],
+    ["signup", "Email sign-up", "The page asks for one thing: their email."],
+    ["emails", "Retarget them with emails", "I follow up by email until they are ready to buy."],
+  ];
+  const stepCard = ([k, t, d], n) => html`<li class="gstep"><svg viewBox="0 0 200 130" role="img" aria-label="${esc(t)}">${art[k]}</svg><p class="gstep__n">Step ${n}</p><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`;
   const body = html`
 <section class="offer wrap">
   <header class="offer__head">
@@ -379,6 +403,13 @@ export function freePage() {
 
 <section class="offer-how">
   <div class="wrap"><h2>This is how I build your website to get you more leads for your business.</h2></div>
+</section>
+
+<section class="guide wrap">
+  <p class="hand guide__label">First, before I build anything</p>
+  <ol class="ggrid ggrid--3">${before.map((b, i) => stepCard(b, i + 1))}</ol>
+  <p class="hand guide__label">Then, once your website is built</p>
+  <ol class="ggrid ggrid--4">${after.map((a, i) => stepCard(a, i + 4))}</ol>
 </section>`;
   return page({ title: "Free landing page, no money down — BardalesLabs", description: "Get a landing page for your business with no money down. First draft within 24 hours and 2 free revisions. Free for our first 10 clients.", body, pageId: "free", bare: { note: "" },
     head: '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Roboto+Slab:wght@600;700&display=swap" />' });

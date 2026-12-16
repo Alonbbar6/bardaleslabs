@@ -228,6 +228,17 @@ body[data-page="free"] .foot { grid-template-columns: 1fr; padding-block: 24px; 
 .offer-how { background: #2456b8; color: #fff; padding-block: 44px 48px; }
 .offer-how .wrap { max-width: 1060px; }
 .offer-how h2 { font-family: "Roboto Slab", Rockwell, Georgia, serif; font-size: clamp(2rem, 4.6vw, 3.3rem); line-height: 1.12; letter-spacing: -0.015em; margin: 0; max-width: 22ch; text-wrap: balance; }
+/* step-by-step picture guide */
+.guide { max-width: 1060px; padding-block: 44px 56px; }
+.guide__label { font-size: clamp(1.5rem, 3.2vw, 2rem); line-height: 1.1; color: #a8492f; margin: 0 0 14px; transform: rotate(-1.5deg); transform-origin: left; } .ggrid + .guide__label { margin-top: 44px; }
+.ggrid { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; } .ggrid--3 { grid-template-columns: repeat(3, 1fr); } .ggrid--4 { grid-template-columns: repeat(4, 1fr); }
+.gstep { background: #fff; border: 1px solid #e6e2da; border-radius: 8px; padding: 16px 18px 20px; box-shadow: 0 8px 20px rgba(29,28,26,.08); }
+.gstep svg { display: block; width: 100%; height: auto; background: var(--bg); border-radius: 6px; margin-bottom: 14px; font-family: var(--font); }
+.gstep__n { margin: 0 0 4px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #2456b8; }
+.gstep h3 { font-family: "Roboto Slab", Rockwell, Georgia, serif; font-size: 1.15rem; line-height: 1.2; margin: 0 0 6px; } .gstep p:last-child { margin: 0; color: var(--mute); font-size: .95rem; line-height: 1.45; }
+@media (max-width: 900px) { .ggrid--3, .ggrid--4 { grid-template-columns: repeat(2, 1fr); gap: 12px; } .gstep { padding: 12px 12px 16px; } }
+@media (max-width: 520px) { .ggrid--3, .ggrid--4 { grid-template-columns: 1fr; } }
+
 /* the sheets scale as one picture, so phones show exactly what desktop shows */
 .sheets { container-type: inline-size; }
 .sheets .sheet p { font-size: 4.4cqw; margin-bottom: 1.6cqw; } .sheets .sheet .sheet__sub { font-size: 3.4cqw; margin-bottom: 2.6cqw; } .sheets .sheet .sheet__ok { margin-top: 2.25cqw; }
