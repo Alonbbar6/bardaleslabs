@@ -37,3 +37,15 @@ Add a project = one object in `work.js`. Add a product = one object in `products
 ## Design rules
 One typeface, sentence case, dark. One effect per section (line reveals; the office where it means something).
 Fixed "Book a call" in the nav and a call to action at the end of every section. No loader, ticker or magnetic buttons.
+
+## Linux (Apache + PHP) build of the offer page
+
+`npm run build:linux` packs the `/free/` offer page for a classic Linux host (Apache with PHP 8 and SQLite, e.g. cPanel shared hosting) into `dist-linux/`. Upload the contents of that folder to the server's web folder (often `public_html`).
+
+- The page is served as the home page (`index.html`).
+- Sign-ups post to `/api/contact`, which `.htaccess` routes to `api/contact.php` (the PHP twin of `functions/api/contact.js`). They are saved in `data/signups.sqlite`; the server must be able to write to `data/`.
+- `signups.php` lists the emails and offers a CSV download. It stays off until you set `admin_password` in `config.php` on the server. Use HTTPS, since the password is sent with each request.
+- `config.php` can also turn on an email notification per sign-up (`notify_to`).
+- Needs `mod_rewrite` and `AllowOverride All` (standard on shared hosting). Re-uploading must not overwrite `data/` or your edited `config.php`.
+
+The Cloudflare build is unchanged; the admin area and analytics exist only there.

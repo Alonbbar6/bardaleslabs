@@ -3,3 +3,4 @@ dist
 pages
 .env
 .dev.vars
+dist-linux/

@@ -1,0 +1,14 @@
+# Apache settings for the Linux (LAMP) build of the offer page.
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # the page posts sign-ups to /api/contact
+  RewriteRule ^api/contact/?$ api/contact.php [L]
+</IfModule>
+
+# never serve settings or stored sign-ups
+<FilesMatch "^(config\.php|db\.php|.*\.sqlite.*)$">
+  Require all denied
+</FilesMatch>

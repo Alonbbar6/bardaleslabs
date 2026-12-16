@@ -11,7 +11,8 @@
     "deploy": "npm run build && npx wrangler deploy",
     "dev:api": "npx wrangler dev --port 8788 --local",
     "db:migrate": "npx wrangler d1 execute bardaleslabs --remote --file schema.sql -y",
-    "db:local": "npx wrangler d1 execute bardaleslabs --local --file schema.sql -y"
+    "db:local": "npx wrangler d1 execute bardaleslabs --local --file schema.sql -y",
+    "build:linux": "npm run build && node scripts/build-linux.mjs"
   },
   "dependencies": {
     "gsap": "^3.13.0",
