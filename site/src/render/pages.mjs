@@ -356,7 +356,7 @@ export function contactPage() {
   return page({ title: "Contact — BardalesLabs", description: "Book a call with BardalesLabs.", body, active: "/contact/", pageId: "contact", depth: 1 });
 }
 
-// ---------------- free landing page offer: F-shaped layout, all left-aligned (headline, then image, then email + button)
+// ---------------- free landing page offer: headline on top, sign-up on the left, images on the right
 export function freePage() {
   const bars = html`<b class="l l--xl"></b><b class="l l--lg"></b><b class="l l--sm"></b>`;
   const body = html`
@@ -365,6 +365,7 @@ export function freePage() {
     <h1><span class="h-sm">Stop wasting your time.</span> <span class="h-xl">Get your landing page, no&nbsp;money&nbsp;down.</span> <span class="h-md">First draft within <b>24 hours</b>, with <b>2&nbsp;free&nbsp;revisions</b>.</span></h1>
   </header>
   <div class="offer__grid">
+    ${leadForm({ interest: "Free landing page", button: "Start here", note: "No card needed. By clicking Start here you agree to get emails from BardalesLabs. Unsubscribe any time.", ok: "You're in. Check your inbox: we'll email you to get your page started." })}
     <div class="offer__visual">
       <p class="hand offer__scribble">Free for our first 10 clients</p>
       <div class="sheets" role="img" aria-label="Three sheets of paper: your landing page first draft, revision 1 and revision 2.">
@@ -373,7 +374,6 @@ export function freePage() {
         <div class="sheet sheet--1"><p class="hand sheet__title">Your landing page</p><p class="hand sheet__sub">first draft · 24 hours</p>${bars}<em class="sheet__btn"></em><div class="sheet__img"></div></div>
       </div>
     </div>
-    ${leadForm({ interest: "Free landing page", button: "Start here", note: "No card needed. By clicking Start here you agree to get emails from BardalesLabs. Unsubscribe any time.", ok: "You're in. Check your inbox: we'll email you to get your page started." })}
   </div>
 </section>`;
   return page({ title: "Free landing page, no money down — BardalesLabs", description: "Get a landing page for your business with no money down. First draft within 24 hours and 2 free revisions. Free for our first 10 clients.", body, pageId: "free", bare: { note: "" },
